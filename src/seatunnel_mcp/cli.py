@@ -171,6 +171,12 @@ def main() -> None:
         print_version()
         return
     
+    # 如果没有提供子命令，默认运行服务器
+    if args.command is None:
+        load_dotenv()
+        run_server()
+        return
+
     # 处理命令
     if args.command == "run":
         # 加载环境变量
